@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>სოფიო პაპუნაიშვილი — ფინანსისტი და საგადასახადო კონსულტანტი</title>
+  <meta name="description" content="სოფიო პაპუნაიშვილი — ფინანსისტი და საგადასახადო კონსულტანტი მრავალწლიანი გამოცდილებით. პორტფოლიო, ნამუშევრები და კონტაქტი.">
+
+  <!-- Google Fonts: Noto Sans Georgian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CSS Custom Properties — ყველა ფერი ერთ ადგილას, ადვილად შეცვლადი ===== */
+    :root {
+      --bg: #131c2e;
+      --bg-card: #1a2540;
+      --text: #e8ecf2;
+      --text-muted: #8b97ad;
+      --accent: #4fc1c7;
+      --accent-hover: #3aacb2;
+      --accent-light: rgba(79, 193, 199, 0.12);
+      --border: rgba(255, 255, 255, 0.08);
+      --link-hover: #7dd8dc;
+      --nav-bg: rgba(19, 28, 46, 0.92);
+      --nav-bg-mobile: rgba(19, 28, 46, 0.98);
+
+      --maxw: 900px;
+      --nav-h: 68px;
+      --font: 'Noto Sans Georgian', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ===== Reset ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 1rem;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== Layout helpers ===== */
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 72px 0; }
+
+    hr {
+      border: 0;
+      height: 1px;
+      background: var(--border);
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+
+    /* Swiss grid: 200px label + content */
+    .grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 32px;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+
+    .muted { color: var(--text-muted); }
+
+    /* ===== Navigation ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--link-hover); }
+    .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Hamburger */
+    .burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      width: 40px; height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 120;
+    }
+    .burger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    body.menu-open .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    body.menu-open .burger span:nth-child(2) { opacity: 0; }
+    body.menu-open .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding-top: calc(var(--nav-h) + 80px);
+      padding-bottom: 90px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+    .hero .subtitle {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 34px;
+    }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      font-family: var(--font);
+      font-size: 0.98rem;
+      font-weight: 500;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease, color 0.25s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0c1420;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .hero-photo {
+      width: 280px; height: 340px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ===== About ===== */
+    .about-grid .about-photo {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 20px;
+    }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text p + p { margin-top: 16px; }
+
+    /* ===== Portfolio ===== */
+    .portfolio-list { display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: #1e2b4b;
+    }
+    .card-num {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { color: var(--text-muted); font-size: 0.98rem; }
+
+    /* ===== Skills ===== */
+    .skills-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+    .skill-col {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .skill-col h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .skill-col ul { list-style: none; }
+    .skill-col li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      padding: 5px 0;
+      padding-left: 18px;
+      position: relative;
+    }
+    .skill-col li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 13px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .sub-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+    .pill {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid rgba(79, 193, 199, 0.3);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      align-items: start;
+    }
+    .exp-item:last-child { border-bottom: 1px solid var(--border); }
+    .exp-pos { font-weight: 700; font-size: 1.05rem; }
+    .exp-company { color: var(--accent); font-size: 0.95rem; margin-top: 2px; }
+    .exp-desc { color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; }
+    .exp-years {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      white-space: nowrap;
+      text-align: right;
+      padding-top: 2px;
+    }
+
+    /* ===== Contact ===== */
+    .contact-item { margin-bottom: 18px; }
+    .contact-item .c-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .contact-item a, .contact-item .c-value {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.25s ease;
+    }
+    .contact-item a:hover { color: var(--link-hover); }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 34px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== Responsive — breakpoint 768px ===== */
+    @media (max-width: 768px) {
+      section { padding: 54px 0; }
+
+      /* Mobile nav */
+      .burger { display: flex; }
+      .nav { background: var(--nav-bg-mobile); }
+      .nav-links {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh; height: 100dvh;
+        background: var(--nav-bg-mobile);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+        z-index: 110;
+      }
+      body.menu-open .nav-links { transform: translateX(0); }
+      .nav-links a { font-size: 1.4rem; color: var(--text); }
+      .nav-links a.active::after { bottom: -8px; }
+
+      /* Hero */
+      .hero { padding-top: calc(var(--nav-h) + 44px); padding-bottom: 54px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero-photo {
+        order: -1;
+        width: 160px; height: 190px;
+        margin: 0;
+      }
+      .hero h1 { font-size: 2rem; }
+      .hero .subtitle { font-size: 1.05rem; }
+
+      /* Swiss grids collapse to one column */
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .label { padding-top: 0; }
+
+      .about-grid .about-photo { max-width: 180px; }
+
+      .card { grid-template-columns: 48px 1fr; padding: 22px; gap: 14px; }
+      .skills-cols { grid-template-columns: 1fr; gap: 16px; }
+
+      .exp-item { grid-template-columns: 1fr; gap: 4px; }
+      .exp-years { text-align: left; }
+    }
+
+    @media (max-width: 420px) {
+      .wrap, .nav-inner { padding: 0 18px; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+
+    /* Accessibility: respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">ს<span>.</span>პ<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">ჩემს შესახებ</a></li>
+        <li><a href="#portfolio">ნამუშევრები</a></li>
+        <li><a href="#skills">უნარები</a></li>
+        <li><a href="#contact">კონტაქტი</a></li>
+      </ul>
+      <button class="burger" id="burger" aria-label="მენიუ" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">ფინანსები · საგადასახადო კონსულტაცია · განათლება</p>
+          <h1>სოფიო პაპუნაიშვილი</h1>
+          <p class="subtitle">ფინანსისტი და საგადასახადო კონსულტანტი მრავალწლიანი გამოცდილებით</p>
+          <div class="cta-row">
+            <a href="#contact" class="btn btn-primary">კონტაქტი →</a>
+            <a href="#portfolio" class="btn btn-outline">ნამუშევრები</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="photo1.jpeg" alt="სოფიო პაპუნაიშვილი">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <hr>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="grid about-grid">
+        <div class="label">ჩემს შესახებ</div>
+        <div class="about-text">
+          <h2 class="section-title">ვინ ვარ</h2>
+          <p>სოფიო პაპუნაიშვილი — ფინანსისტი და საგადასახადო კონსულტანტი მრავალწლიანი გამოცდილებით.</p>
+          <p>ჩემი საქმიანობა აერთიანებს პრაქტიკულ ფინანსურ კონსულტაციას, ბუღალტრულ აღრიცხვას და განათლებას. ვქმნი საავტორო კურსებსა და საგანმანათლებლო პროდუქტებს, რომლებიც პროფესიონალებსა და დამწყებებს ეხმარება ფინანსების გაგებასა და ბიზნესის ეფექტურ მართვაში.</p>
+          <!-- რედაქტირებადი: აქ დაამატეთ დამატებითი ინფორმაცია კარიერის, განათლებისა და პროფესიული მიზნების შესახებ -->
+          <div class="about-photo">
+            <img src="photo2.jpeg" alt="სოფიო პაპუნაიშვილი">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ PORTFOLIO ============ -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="grid">
+        <div class="label">ნამუშევრები</div>
+        <div>
+          <h2 class="section-title">რას ვქმნი</h2>
+          <div class="portfolio-list">
+            <article class="card">
+              <div class="card-num">01</div>
+              <div>
+                <h3>ბუღალტრული აღრიცხვა და გადასახადების საავტორო კურსი</h3>
+                <p>საავტორო სასწავლო პროგრამა, რომელიც პრაქტიკულ მაგალითებზე დაყრდნობით ასწავლის ბუღალტრულ აღრიცხვასა და საგადასახადო წესებს — დამწყებიდან პროფესიონალ დონემდე.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-num">02</div>
+              <div>
+                <h3>სოლიდო აკადემია და ქონსალთინგის დამფუძნებელი</h3>
+                <p>საგანმანათლებლო და საკონსულტაციო ორგანიზაცია, რომელიც აერთიანებს ფინანსურ კონსულტაციას, ტრენინგებსა და ბიზნესის მხარდაჭერას ერთ სივრცეში.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-num">03</div>
+              <div>
+                <h3>ბუღალტერიის შემსწავლელი პირველი ქართული სასწავლო აპლიკაცია</h3>
+                <p>ინოვაციური ციფრული პროდუქტი, რომელიც ბუღალტერიის სწავლას ხელმისაწვდომსა და ინტერაქტიულს ხდის ქართულ ენაზე — ნებისმიერ დროსა და ადგილას.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ SKILLS & EXPERIENCE ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="grid">
+        <div class="label">უნარები და გამოცდილება</div>
+        <div>
+          <h2 class="section-title">ექსპერტიზა</h2>
+
+          <!-- ა) 3 სვეტი -->
+          <div class="skills-cols">
+            <div class="skill-col">
+              <h3>ფინანსები</h3>
+              <ul>
+                <li>საგადასახადო კონსულტაცია</li>
+                <li>ბუღალტრული აღრიცხვა</li>
+                <li>ფინანსური ანალიზი</li>
+              </ul>
+            </div>
+            <div class="skill-col">
+              <h3>განათლება</h3>
+              <ul>
+                <li>საავტორო კურსები</li>
+                <li>ტრენინგები</li>
+                <li>აკადემიური პროგრამები</li>
+              </ul>
+            </div>
+            <div class="skill-col">
+              <h3>ტექნოლოგიები</h3>
+              <ul>
+                <li>AI ინტეგრაცია</li>
+                <li>ავტომატიზაცია</li>
+                <li>ციფრული ტრანსფორმაცია</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ბ) ენები -->
+          <p class="sub-label">ენები</p>
+          <div class="pills">
+            <span class="pill">ქართული</span>
+            <span class="pill">ინგლისური</span>
+            <span class="pill">თურქული</span>
+            <span class="pill">ფრანგული</span>
+            <span class="pill">რუსული</span>
+          </div>
+
+          <!-- გ) გამოცდილება -->
+          <p class="sub-label">გამოცდილება</p>
+          <div class="exp-list">
+            <div class="exp-item">
+              <div>
+                <div class="exp-pos">დამფუძნებელი</div>
+                <div class="exp-company">სოლიდო აკადემია და ქონსალთინგი</div>
+                <div class="exp-desc">საგანმანათლებლო და საკონსულტაციო საქმიანობა ფინანსებისა და ბუღალტერიის მიმართულებით.</div>
+              </div>
+              <!-- რედაქტირებადი: ჩაწერეთ წლები, მაგ. "2019 — დღემდე" -->
+              <div class="exp-years">წლები</div>
+            </div>
+            <div class="exp-item">
+              <div>
+                <div class="exp-pos">დამფუძნებელი და დირექტორი</div>
+                <div class="exp-company">შპს ბიზნეს ბიურო — სოლიდო ჯორჯია</div>
+                <div class="exp-desc">ბიზნესის სხვადასხვა დარგში მრავალწლიანი გამოცდილება.</div>
+              </div>
+              <!-- რედაქტირებადი: ჩაწერეთ წლები -->
+              <div class="exp-years">წლები</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="grid">
+        <div class="label">კონტაქტი</div>
+        <div>
+          <h2 class="section-title">დამიკავშირდით</h2>
+          <div class="contact-item">
+            <div class="c-label">ტელეფონი</div>
+            <a href="tel:+995557056767">+995 557 056 767</a>
+          </div>
+          <div class="contact-item">
+            <div class="c-label">LinkedIn</div>
+            <!-- რედაქტირებადი: href-ში ჩასვით LinkedIn პროფილის რეალური ბმული -->
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Sophio Papunaishvili ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">© 2026 სოფიო პაპუნაიშვილი</div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var body = document.body;
+      var burger = document.getElementById('burger');
+      var navLinks = document.getElementById('navLinks');
+
+      /* ---- Mobile menu toggle ---- */
+      function closeMenu() {
+        body.classList.remove('menu-open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+      burger.addEventListener('click', function () {
+        var open = body.classList.toggle('menu-open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      // Close the menu when a link is tapped
+      navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeMenu);
+      });
+      // Close on Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      /* ---- Active link via Intersection Observer ---- */
+      var sections = ['about', 'portfolio', 'skills', 'contact'];
+      var linkFor = {};
+      navLinks.querySelectorAll('a').forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        linkFor[id] = a;
+      });
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              Object.keys(linkFor).forEach(function (k) {
+                linkFor[k].classList.toggle('active', k === id);
+              });
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+        sections.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
